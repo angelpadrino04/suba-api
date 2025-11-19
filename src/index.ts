@@ -85,6 +85,10 @@ fastify.ready((err) => {
   });
 });
 
+fastify.get("/", async (request, reply) => {
+  return { hello: "world" };
+});
+
 const build = async () => {
   try {
     await fastify.listen({ port: 3000, host: "0.0.0.0" });
