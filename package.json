@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "main": "dist/index.js",
   "license": "MIT",
-  "type": "module",
+  "type:": "module",
   "scripts": {
     "start": "yarn prod",
     "build": "yarn transpile && yarn db:migrate:up",
@@ -11,7 +11,7 @@
     "dev": " tsx watch src/index.ts",
     "prod": "yarn server",
     "transpile": "swc ./src --out-dir dist --copy-files --sync",
-    "clean": "rimraf dist",
+    "clean": "rm -rf  dist",
     "types": "tsc --incremental --noEmit"
   },
   "dependencies": {

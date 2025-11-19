@@ -1,5 +1,4 @@
 import Fastify from "fastify";
-import fastifySocketIo from "fastify-socket.io";
 import fastifyCors from "@fastify/cors";
 
 import { route1, route2 } from "./route_simulation";
@@ -8,7 +7,7 @@ const fastify = Fastify({
   logger: true,
 });
 
-fastify.register(fastifySocketIo, {
+fastify.register(require("fastify-socket.io"), {
   cors: {
     origin: "*",
     methods: ["GET", "POST"],
