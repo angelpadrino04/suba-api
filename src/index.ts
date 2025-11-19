@@ -81,6 +81,11 @@ fastify.ready((err) => {
     console.log("New WebSocket connection:", socket.id);
     activeConnections.add(socket);
 
+    fastify.io.on("disconnect", (reason) => {
+      console.log(`Socket disconnected: ${socket.id}. Reason: ${reason}`);
+      activeConnections.delete(socket);
+    });
+
     broadcastPositionSimulation();
   });
 });
