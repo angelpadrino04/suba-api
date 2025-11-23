@@ -1,4 +1,5 @@
 import Fastify from "fastify";
+import { redisAdapter } from "@/modules/cache";
 
 export async function buildServer() {
   const fastify = Fastify({
@@ -17,6 +18,9 @@ export async function buildServer() {
     cors: {
       origin: "*",
       methods: ["GET", "POST"],
+    },
+    io: {
+      adapter: redisAdapter,
     },
   });
 
